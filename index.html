@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jitesh Singh — Senior Web Developer</title>
-  <meta name="description" content="Jitesh Singh, Senior Web Developer in New Delhi. Led the MediaTek website migration, setup and performance work (LCP 4.0s → 2.4s, 1M+ views). Built Novels to Skip, a full-stack reading platform." />
-  <meta name="theme-color" content="#ffffff" />
+  <title>Jitesh Singh — Senior Web Developer, New Delhi</title>
+  <meta name="description" content="Jitesh Singh, Senior Web Developer. Led the MediaTek website migration, setup and performance work (LCP 4.0s → 2.4s, 1M+ views). Built Novels to Skip, a full-stack reading platform." />
+  <meta name="theme-color" content="#f4ede0" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://itzjitesh.netlify.app/" />
   <meta property="og:title" content="Jitesh Singh — Senior Web Developer" />
-  <meta property="og:description" content="Fast, considered web experiences. MediaTek migration and performance (LCP −40%), and Novels to Skip." />
+  <meta property="og:description" content="Website migration, setup and performance. MediaTek: LCP −40% at 1M+ views. Builder of Novels to Skip." />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (sessionStorage.getItem("intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}
+  </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Jitesh Singh","jobTitle":"Senior Web Developer","worksFor":{"@type":"Organization","name":"The Hustler Collective"},"address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"IN"},"url":"https://itzjitesh.netlify.app/","sameAs":["https://github.com/itzjitesh","https://linkedin.com/in/singhjitesh"]}
   </script>
@@ -24,302 +27,376 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- intro curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <p class="curtain-name"><span>Jitesh</span> <span>Singh</span></p>
+  </div>
+
+  <!-- custom cursor (desktop only) -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+
   <!-- ─── NAV ─── -->
   <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#top" class="brand">Jitesh Singh</a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a href="#contact" class="btn btn-blue btn-xs nav-cta">Get in touch</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
-    </div>
+    <a href="#top" class="logo" aria-label="Jitesh Singh, home">J<em>s</em><i></i></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work" data-text="Work"><span>Work</span></a>
+      <a href="#about" data-text="About"><span>About</span></a>
+      <a href="#experience" data-text="Experience"><span>Experience</span></a>
+    </nav>
+    <a href="#contact" class="btn btn-cta btn-sm magnetic nav-cta"><span>Let's talk</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
+
+  <!-- mobile menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#work"><small>01</small>Work</a>
+      <a href="#about"><small>02</small>About</a>
+      <a href="#experience"><small>03</small>Experience</a>
+      <a href="#contact"><small>04</small>Contact</a>
+    </nav>
+    <p class="menu-foot">singhjitesh469@gmail.com</p>
+  </div>
 
   <main id="main">
 
     <!-- ─── HERO ─── -->
     <section class="hero" id="top">
-      <p class="eyebrow">Senior Web Developer · New Delhi</p>
-      <h1>Fast, considered<br />web experiences.</h1>
-      <p class="hero-sub">I lead front-end development for high-traffic brand websites at The Hustler Collective, from migration and setup to the last millisecond of performance.</p>
-      <div class="cta-row">
-        <a href="#work" class="btn btn-blue">View my work</a>
-        <a href="#contact" class="link-arrow">Get in touch</a>
+      <canvas class="hero-canvas" id="dots" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="hero-label reveal-up"><span class="dot"></span>Senior Web Developer · New Delhi</p>
+        <h1 class="hero-title" aria-label="Web experiences that feel effortless.">
+          <span class="ln"><span>Web experiences</span></span>
+          <span class="ln"><span>that feel <em class="rotator" id="rotator">effortless.</em></span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-sub reveal-up">I'm Jitesh. I migrate, set up and speed up high-traffic websites. Most recently for MediaTek, where a million visitors got a page that loads 40% faster.</p>
+          <div class="hero-cta reveal-up">
+            <a href="#work" class="btn btn-cta magnetic"><span>See the work</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <a href="#contact" class="link-line">Get in touch</a>
+          </div>
+        </div>
       </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
 
-      <dl class="hero-stats">
-        <div><dd>1M+</dd><dt>views on the MediaTek site</dt></div>
-        <div><dd>40%</dd><dt>faster Largest Contentful Paint</dt></div>
-        <div><dd>3+</dd><dt>years building for the web</dt></div>
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee">
+        <span>Website migration</span><i>✦</i><span>Complete setup</span><i>✦</i><span>Performance engineering</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>HubSpot CMS</span><i>✦</i><span>Core Web Vitals</span><i>✦</i>
+        <span>Website migration</span><i>✦</i><span>Complete setup</span><i>✦</i><span>Performance engineering</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>HubSpot CMS</span><i>✦</i><span>Core Web Vitals</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ─── STATEMENT ─── -->
+    <section class="statement-wrap" id="about">
+      <p class="eyebrow">( About )</p>
+      <p class="statement" id="statement">I studied chemistry before I wrote a line of code, and one habit stuck: measure, change one thing, measure again. Over three years and four companies, that habit has become how I migrate websites without breaking them, set them up to last, and make them fast enough that people stay.</p>
+      <dl class="stat-row">
+        <div><dd><span data-count="1">0</span>M+</dd><dt>visitors served by my biggest launch</dt></div>
+        <div><dd><span data-count="40">0</span>%</dd><dt>faster Largest Contentful Paint</dt></div>
+        <div><dd><span data-count="2">0</span></dd><dt>promotions in under three years</dt></div>
+        <div><dd><span data-count="4">0</span></dd><dt>companies, from internships to senior</dt></div>
       </dl>
     </section>
 
     <!-- ─── WORK ─── -->
-    <section id="work" class="work">
-      <header class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2>Work that ships,<br />and holds up under traffic.</h2>
+    <section class="work" id="work">
+      <header class="work-head">
+        <p class="eyebrow">( Selected work )</p>
+        <h2 class="big-title"><span class="ln"><span>Projects that</span></span><span class="ln"><span>carry <em>real traffic.</em></span></span></h2>
       </header>
 
-      <!-- 01 · MEDIATEK -->
-      <article class="tile tile-light" id="mediatek">
-        <div class="tile-head">
-          <p class="tile-kicker">01 · The Hustler Collective</p>
-          <h3>MediaTek</h3>
-          <p class="tile-sub">Website migration, complete setup and performance engineering.</p>
-        </div>
-
-        <div class="pillars">
-          <div class="pillar">
-            <span class="pillar-no">01</span>
-            <h4>Migration</h4>
-            <p>Led the migration of the MediaTek website to its new setup, keeping content, layouts and campaign pages intact through the move.</p>
-          </div>
-          <div class="pillar">
-            <span class="pillar-no">02</span>
-            <h4>Complete setup</h4>
-            <p>Owned the full environment end to end: build, configuration, production deployment and release, so the site could go live and stay stable.</p>
-          </div>
-          <div class="pillar">
-            <span class="pillar-no">03</span>
-            <h4>Performance</h4>
-            <p>Audited with Lighthouse and Core Web Vitals, then optimised images, inlined critical CSS, lazy-loaded below the fold and removed layout shift.</p>
+      <!-- 01 MEDIATEK — sticky scroll story -->
+      <article class="case" id="mediatek">
+        <div class="case-intro">
+          <div class="case-num">01</div>
+          <div>
+            <p class="case-client">MediaTek · via The Hustler Collective</p>
+            <h3 class="case-title">Migrating, setting up and speeding up a site built for a million visitors.</h3>
           </div>
         </div>
 
-        <dl class="metrics">
-          <div><dt>Largest Contentful Paint</dt><dd>2.4<small>s</small></dd><p>from 4.0s</p></div>
-          <div><dt>Cumulative Layout Shift</dt><dd>0.06</dd><p>from 0.16</p></div>
-          <div><dt>Page load time</dt><dd>−30<small>%</small></dd><p>after optimisation</p></div>
-          <div><dt>Views</dt><dd>1M<small>+</small></dd><p>on the campaign page</p></div>
-        </dl>
+        <div class="story">
+          <!-- sticky visual stage -->
+          <div class="stage-col">
+            <div class="stage" id="stage">
+              <div class="stage-bar"><i></i><i></i><i></i><span>mediatek — production</span></div>
 
-        <!-- refined before/after load comparison -->
-        <figure class="compare" aria-label="Page load before and after optimisation">
-          <div class="compare-top">
-            <div class="segmented" role="tablist" aria-label="Version">
-              <button role="tab" aria-selected="true" data-mode="before">Before</button>
-              <button role="tab" aria-selected="false" data-mode="after">After</button>
-            </div>
-            <button class="link-arrow replay" id="sim-play">Replay</button>
-          </div>
-          <div class="compare-stage">
-            <div class="device">
-              <div class="pg" id="pg">
-                <div class="pg-nav" data-t-before="600" data-t-after="300"></div>
-                <div class="pg-banner" data-t-before="2200" data-t-after="1200"></div>
-                <div class="pg-flow">
-                  <div class="pg-hero" data-t-before="4000" data-t-after="2400"></div>
-                  <div class="pg-text" data-t-before="1400" data-t-after="700"><i></i><i></i><i class="short"></i></div>
-                  <div class="pg-btn" data-t-before="1600" data-t-after="800"></div>
+              <!-- visual 1: migration -->
+              <div class="vis vis-migrate active" data-vis="0">
+                <div class="mig">
+                  <div class="mig-box"><small>Old setup</small><b>Legacy site</b></div>
+                  <div class="mig-pipe"><span></span><span></span><span></span><span></span></div>
+                  <div class="mig-box new"><small>New setup</small><b>Migrated site</b></div>
                 </div>
+                <div class="mig-progress"><div class="mig-fill" id="mig-fill"></div></div>
+                <p class="vis-caption"><span id="mig-pct">0</span>% content, layouts and campaign pages carried over</p>
+              </div>
+
+              <!-- visual 2: setup -->
+              <div class="vis vis-setup" data-vis="1">
+                <ul class="checks">
+                  <li><span class="tick"></span>Build pipeline</li>
+                  <li><span class="tick"></span>Environment configuration</li>
+                  <li><span class="tick"></span>Production deployment</li>
+                  <li><span class="tick"></span>Release &amp; go-live</li>
+                </ul>
+                <p class="vis-caption">Owned end to end, from first build to a stable launch.</p>
+              </div>
+
+              <!-- visual 3: performance -->
+              <div class="vis vis-perf" data-vis="2">
+                <div class="gauge-row">
+                  <div class="gauge">
+                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g-track"/><circle cx="60" cy="60" r="50" class="g-fill" id="g-lcp"/></svg>
+                    <div class="g-val"><b id="v-lcp">4.0</b><small>s</small></div>
+                    <p>LCP</p>
+                  </div>
+                  <div class="gauge">
+                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g-track"/><circle cx="60" cy="60" r="50" class="g-fill" id="g-cls"/></svg>
+                    <div class="g-val"><b id="v-cls">0.16</b></div>
+                    <p>CLS</p>
+                  </div>
+                  <div class="gauge">
+                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="g-track"/><circle cx="60" cy="60" r="50" class="g-fill" id="g-load"/></svg>
+                    <div class="g-val"><b id="v-load">0</b><small>%</small></div>
+                    <p>Faster load</p>
+                  </div>
+                </div>
+                <button class="replay" id="perf-replay">↻ Replay the optimisation</button>
               </div>
             </div>
-            <div class="readout">
-              <div><span>Time</span><b id="r-time">0.0s</b></div>
-              <div><span>LCP</span><b id="r-lcp">—</b></div>
-              <div><span>CLS</span><b id="r-cls">0.00</b></div>
-              <input type="range" id="sim-range" min="0" max="4500" step="10" value="0" aria-label="Time since navigation" />
-              <p class="fine">Drag to scrub through the load. A simplified illustration of the real fixes.</p>
+          </div>
+
+          <!-- steps -->
+          <ol class="steps">
+            <li class="step active" data-step="0">
+              <span class="step-no">Phase 01</span>
+              <h4>Migration</h4>
+              <p>I led the move of the MediaTek website to its new setup, carrying content, layouts and campaign pages across intact so nothing was lost on the way.</p>
+            </li>
+            <li class="step" data-step="1">
+              <span class="step-no">Phase 02</span>
+              <h4>Complete setup</h4>
+              <p>I owned the whole environment end to end: the build, the configuration, the production deployment and the release, so the site could go live and stay stable under heavy traffic.</p>
+            </li>
+            <li class="step" data-step="2">
+              <span class="step-no">Phase 03</span>
+              <h4>Performance</h4>
+              <p>Lighthouse and Core Web Vitals audits showed where the time went. I optimised and preloaded the hero image, inlined critical CSS, lazy-loaded media below the fold and reserved space for late content.</p>
+              <ul class="result-list">
+                <li><b>4.0s → 2.4s</b> Largest Contentful Paint</li>
+                <li><b>0.16 → 0.06</b> Cumulative Layout Shift</li>
+                <li><b>−30%</b> page load time</li>
+                <li><b>1M+</b> views on the campaign page</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 02 NOVELS TO SKIP -->
+      <article class="case case-dark" id="novels">
+        <div class="dark-inner">
+          <div class="case-intro">
+            <div class="case-num">02</div>
+            <div>
+              <p class="case-client">Personal product · Live</p>
+              <h3 class="case-title">Novels to Skip. <em>Read the summary, skip the book.</em></h3>
             </div>
           </div>
-        </figure>
 
-        <ul class="checklist">
-          <li>Optimised and preloaded the hero image, the page's LCP element</li>
-          <li>Inlined critical CSS and deferred render-blocking scripts</li>
-          <li>Lazy-loaded below-the-fold media</li>
-          <li>Reserved space for late content to stop layout shift</li>
-          <li>Improved technical SEO and checked across browsers</li>
-          <li>Verified every change against Lighthouse and Core Web Vitals</li>
-        </ul>
-      </article>
+          <div class="nts">
+            <div class="nts-copy">
+              <p class="nts-lead">A full-stack reading platform I designed, built and deployed myself. Every book gets the key points, a spoiler-safe story, an ending hidden behind a reveal, and an honest verdict.</p>
+              <div class="hero-cta">
+                <a href="https://bookskips.onrender.com" target="_blank" rel="noopener" class="btn btn-cta magnetic"><span>Visit the live site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+                <a href="https://github.com/itzjitesh/Novels-to-Skip" target="_blank" rel="noopener" class="link-line on-dark">Source code</a>
+              </div>
 
-      <!-- 02 · NOVELS TO SKIP -->
-      <article class="tile tile-dark" id="novels">
-        <div class="tile-head center">
-          <p class="tile-kicker">02 · Personal product · Live</p>
-          <h3>Novels to Skip</h3>
-          <p class="tile-sub">Read the summary. Skip the book.</p>
-          <div class="cta-row center">
-            <a href="https://bookskips.onrender.com" target="_blank" rel="noopener" class="btn btn-blue">Visit the site</a>
-            <a href="https://github.com/itzjitesh/Novels-to-Skip" target="_blank" rel="noopener" class="link-arrow on-dark">View the source</a>
+              <ul class="feat" id="feat">
+                <li><button aria-expanded="true"><span>Community writing &amp; review</span><i></i></button><p>Any member can write a summary. Drafts autosave, every submission is reviewed, and edits arrive as suggestions with a side-by-side diff for the admin.</p></li>
+                <li><button aria-expanded="false"><span>AI where it helps</span><i></i></button><p>Ask questions about a book without spoilers, get next-read picks from the site's own library, or start a summary from an AI draft. Works with Gemini or Claude.</p></li>
+                <li><button aria-expanded="false"><span>A calm reading experience</span><i></i></button><p>Quick search, reading settings, shelves, ratings, comments and smooth page transitions that respect reduced motion.</p></li>
+                <li><button aria-expanded="false"><span>Secure and searchable</span><i></i></button><p>httpOnly cookie sessions, hashed passwords, rate limits, a content security policy and validation on every input, plus server-rendered SEO for each book.</p></li>
+              </ul>
+              <p class="stack-line">React 18 · Vite · TanStack Query · Node.js · Express · MongoDB · Render</p>
+            </div>
+
+            <!-- interactive verdict deck -->
+            <div class="deck-wrap">
+              <p class="deck-hint">Try it. Tap a book to reveal its verdict.</p>
+              <div class="deck" id="deck"></div>
+              <div class="deck-nav">
+                <button id="deck-prev" aria-label="Previous book">←</button>
+                <span id="deck-count">1 / 4</span>
+                <button id="deck-next" aria-label="Next book">→</button>
+              </div>
+              <p class="deck-note">Real entries from the site's 30-book starter library.</p>
+            </div>
           </div>
+
+          <dl class="nts-stats">
+            <div><dd data-count="30">0</dd><dt>summaries at launch</dt></div>
+            <div><dd data-count="13">0</dd><dt>app pages</dt></div>
+            <div><dd><span data-count="20">0</span>+</dd><dt>automated tests</dt></div>
+          </dl>
         </div>
-
-        <p class="tile-lead">A full-stack platform for honest novel summaries. Every book has key points, a spoiler-safe story, an ending behind a reveal, and a clear verdict: skip it, skim it or read it. I designed, built and deployed the whole product myself.</p>
-
-        <div class="features">
-          <div class="feature"><h4>Community writing</h4><p>Any member can write a summary. Drafts autosave, and every submission goes through review before it's published.</p></div>
-          <div class="feature"><h4>Editorial moderation</h4><p>An admin dashboard with a review queue and side-by-side diffs for suggested edits, with warnings when a summary has changed since.</p></div>
-          <div class="feature"><h4>AI, where it helps</h4><p>Ask questions about a book without spoilers, get next-read picks from the site's own library, or start from an AI draft.</p></div>
-          <div class="feature"><h4>A considered reading experience</h4><p>Quick search, reading settings, shelves, ratings and comments, with smooth page transitions that respect reduced motion.</p></div>
-          <div class="feature"><h4>Secure by default</h4><p>httpOnly cookie sessions, hashed passwords, rate limiting, a content security policy and validation on every input.</p></div>
-          <div class="feature"><h4>Built to be found</h4><p>Server-rendered SEO tags, structured data and a sitemap for every summary.</p></div>
-        </div>
-
-        <dl class="tile-facts">
-          <div><dd>30</dd><dt>summaries at launch</dt></div>
-          <div><dd>13</dd><dt>pages</dt></div>
-          <div><dd>20+</dd><dt>automated tests</dt></div>
-        </dl>
-        <p class="stack-line">React 18 · Vite · TanStack Query · Node.js · Express · MongoDB · Gemini / Claude API · Render</p>
       </article>
 
-      <!-- MORE -->
+      <!-- more -->
       <div class="more">
-        <article class="mini">
-          <p class="tile-kicker">03 · In development</p>
+        <article class="more-card tilt">
+          <p class="case-client">03 · In development</p>
           <h3>Vitals Copilot</h3>
-          <p>An AI assistant that reads a page's Core Web Vitals data and suggests specific, cited fixes. My performance work, turned into a product.</p>
+          <p>An AI assistant that reads a page's Core Web Vitals and suggests specific, cited fixes. My performance work, turned into a product.</p>
         </article>
-        <a class="mini mini-link" href="https://tod.onrender.com" target="_blank" rel="noopener">
-          <p class="tile-kicker">04 · Live</p>
+        <a class="more-card tilt" href="https://tod.onrender.com" target="_blank" rel="noopener" data-cursor="Visit">
+          <p class="case-client">04 · Live</p>
           <h3>TOD</h3>
           <p>A Node.js and Express web application with a REST API, deployed on Render.</p>
-          <span class="link-arrow">Visit</span>
+          <span class="link-line">Visit the site</span>
         </a>
       </div>
     </section>
 
-    <!-- ─── ABOUT ─── -->
-    <section id="about" class="about">
-      <p class="eyebrow">About</p>
-      <p class="statement">I studied chemistry before I wrote code. The habit stayed with me: <span class="soft">measure, change one thing, measure again.</span> It's how I migrate sites without breaking them and how I make slow pages fast.</p>
-      <div class="about-grid">
-        <div><h4>Front-end leadership</h4><p>I lead builds for responsive web apps and high-traffic campaign pages, review code and mentor junior developers.</p></div>
-        <div><h4>Performance first</h4><p>Lighthouse and real-user data come before opinions. A fix isn't finished until the numbers move.</p></div>
-        <div><h4>End-to-end ownership</h4><p>From setup and migration to production releases, I take projects all the way live.</p></div>
-      </div>
-    </section>
-
     <!-- ─── EXPERIENCE ─── -->
-    <section id="experience" class="experience">
-      <header class="section-head">
-        <p class="eyebrow">Experience</p>
-        <h2>Four companies.<br />Two promotions.</h2>
+    <section class="experience" id="experience">
+      <header class="work-head">
+        <p class="eyebrow">( Experience )</p>
+        <h2 class="big-title"><span class="ln"><span>Four companies,</span></span><span class="ln"><span><em>two promotions.</em></span></span></h2>
       </header>
 
-      <div class="roles">
-        <div class="role">
-          <div class="role-meta"><p class="role-date">2024 — Present</p></div>
-          <div class="role-main">
+      <div class="timeline" id="timeline">
+        <div class="tl-line"><i id="tl-fill"></i></div>
+
+        <div class="tl-item">
+          <p class="tl-date">2024 — Present</p>
+          <div class="tl-body">
             <h3>The Hustler Collective</h3>
-            <p class="role-title">Senior Web Developer <span>· promoted from Web Developer and Junior Web Developer</span></p>
+            <div class="ladder">
+              <span class="on">Senior Web Developer <small>Apr 2026</small></span>
+              <span>Web Developer <small>Oct 2025</small></span>
+              <span>Junior Web Developer <small>Jan 2024</small></span>
+            </div>
             <ul>
-              <li>Led the MediaTek website migration, setup and performance work, reaching 1M+ views with LCP down 40%.</li>
+              <li>Led the MediaTek website migration, setup and performance work: 1M+ views, LCP down 40%.</li>
               <li>Lead front-end development of responsive web apps and campaign pages in React and modern JavaScript.</li>
-              <li>Build reusable components and templates, routing, forms and API integrations with PHP and Node.js services.</li>
-              <li>Manage production deployments on Microsoft IIS, run code reviews and mentor junior developers.</li>
+              <li>Build reusable components, routing, forms and API integrations with PHP and Node.js services.</li>
+              <li>Manage production deployments on Microsoft IIS, review code and mentor junior developers.</li>
             </ul>
           </div>
         </div>
-        <div class="role">
-          <div class="role-meta"><p class="role-date">2023 — 2024</p></div>
-          <div class="role-main">
+        <div class="tl-item">
+          <p class="tl-date">2023 — 2024</p>
+          <div class="tl-body">
             <h3>The Webplant Pvt. Ltd.</h3>
-            <p class="role-title">Web Developer, HubSpot CMS</p>
+            <p class="tl-role">Web Developer, HubSpot CMS</p>
             <ul>
               <li>Built landing pages and ran blog and template migrations to HubSpot CMS.</li>
               <li>Delivered responsive, cross-browser interfaces with HTML, CSS, JavaScript and jQuery.</li>
             </ul>
           </div>
         </div>
-        <div class="role">
-          <div class="role-meta"><p class="role-date">2023</p></div>
-          <div class="role-main">
+        <div class="tl-item">
+          <p class="tl-date">2023</p>
+          <div class="tl-body">
             <h3>JanBask Consulting</h3>
-            <p class="role-title">Software Developer Intern</p>
+            <p class="tl-role">Software Developer Intern</p>
             <ul><li>Built RESTful APIs in the MVC pattern with Node.js, Express and MongoDB.</li></ul>
           </div>
         </div>
-        <div class="role">
-          <div class="role-meta"><p class="role-date">2022 — 2023</p></div>
-          <div class="role-main">
+        <div class="tl-item">
+          <p class="tl-date">2022 — 2023</p>
+          <div class="tl-body">
             <h3>The Tann Mann Gaadi</h3>
-            <p class="role-title">Full Stack Developer Intern</p>
+            <p class="tl-role">Full Stack Developer Intern</p>
             <ul><li>Built back-end APIs and front-end features with Node.js, Express and MongoDB.</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ─── CAPABILITIES ─── -->
-    <section class="capabilities">
-      <header class="section-head">
-        <p class="eyebrow">Capabilities</p>
-        <h2>The toolkit.</h2>
-      </header>
-      <div class="cap-grid">
-        <div><h4>Front end</h4><ul><li>JavaScript (ES6+)</li><li>React</li><li>HTML5 &amp; CSS3</li><li>Responsive design</li><li>Accessibility basics</li><li>jQuery, Bootstrap</li></ul></div>
-        <div><h4>Performance</h4><ul><li>Core Web Vitals</li><li>Lighthouse audits</li><li>Technical SEO</li><li>Cross-browser testing</li></ul></div>
-        <div><h4>Platforms</h4><ul><li>HubSpot CMS</li><li>Microsoft IIS</li><li>Netlify, Render</li><li>Git &amp; GitHub</li></ul></div>
-        <div><h4>Back end</h4><ul><li>Node.js, Express</li><li>PHP</li><li>MongoDB, Mongoose</li><li>REST APIs</li></ul></div>
+    <!-- ─── SKILLS ─── -->
+    <section class="skills" aria-label="Skills">
+      <p class="eyebrow center">( Toolkit )</p>
+      <div class="skill-rows" aria-hidden="true">
+        <div class="skill-row"><div class="skill-track">
+          <span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Responsive design</span><span>Accessibility</span><span>jQuery</span><span>Bootstrap</span>
+          <span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Responsive design</span><span>Accessibility</span><span>jQuery</span><span>Bootstrap</span>
+        </div></div>
+        <div class="skill-row reverse"><div class="skill-track">
+          <span>Core Web Vitals</span><span>Lighthouse</span><span>Technical SEO</span><span>HubSpot CMS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>Microsoft IIS</span><span>Git</span>
+          <span>Core Web Vitals</span><span>Lighthouse</span><span>Technical SEO</span><span>HubSpot CMS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>Microsoft IIS</span><span>Git</span>
+        </div></div>
       </div>
+      <p class="sr-only">Skills: JavaScript, React, HTML5, CSS3, responsive design, accessibility, jQuery, Bootstrap, Core Web Vitals, Lighthouse, technical SEO, HubSpot CMS, Node.js, Express, MongoDB, PHP, Microsoft IIS, Git.</p>
 
-      <div class="credentials">
+      <div class="creds">
         <div>
           <h4>Certifications</h4>
           <ul>
             <li>Certified HubSpot CMS Developer</li>
             <li>Node.js: The Complete Guide to Build RESTful APIs</li>
-            <li>Meta Front-End Developer Professional Certificate <span class="muted">(in progress)</span></li>
+            <li>Meta Front-End Developer Professional Certificate <span class="soft">· in progress</span></li>
           </ul>
         </div>
         <div>
           <h4>Education</h4>
           <ul>
-            <li>B.Sc. (Hons) Chemistry, Sri Venkateswara College, University of Delhi <span class="muted">· 8.46 SGPA</span></li>
-            <li>CBSE Class XII <span class="muted">· 94%</span></li>
+            <li>B.Sc. (Hons) Chemistry, Sri Venkateswara College, University of Delhi <span class="soft">· 8.46 SGPA</span></li>
+            <li>CBSE Class XII <span class="soft">· 94%</span></li>
           </ul>
         </div>
         <div>
-          <h4>Recognition</h4>
+          <h4>Beyond work</h4>
           <ul>
             <li>Medal for public speaking</li>
             <li>Event Coordinator, Nexus cultural festival</li>
-            <li>Vice-captain, department cricket team</li>
+            <li>Vice-captain, department cricket team · chess player</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ─── CONTACT ─── -->
-    <section id="contact" class="contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's build something<br />people remember.</h2>
-      <p class="hero-sub">Open to senior front-end and full-stack roles. Based in New Delhi and open to relocating.</p>
-      <div class="cta-row center">
-        <a href="mailto:singhjitesh469@gmail.com" class="btn btn-blue">Email me</a>
-        <a href="https://linkedin.com/in/singhjitesh" target="_blank" rel="noopener" class="link-arrow">LinkedIn</a>
-        <a href="https://github.com/itzjitesh" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
-      </div>
-
-      <form class="form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact" />
-        <p hidden><label>Leave empty <input name="bot-field" /></label></p>
-        <div class="form-row">
-          <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name" /></label>
-          <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
+    <section class="contact" id="contact">
+      <p class="eyebrow">( Contact )</p>
+      <h2 class="contact-title"><span class="ln"><span>Let's make something</span></span><span class="ln"><span><em>worth visiting.</em></span></span></h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-sub">Open to senior front-end and full-stack roles. Based in New Delhi, happy to relocate.</p>
+          <button class="btn btn-cta btn-lg magnetic" data-copy="singhjitesh469@gmail.com"><span>singhjitesh469@gmail.com</span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="socials">
+            <a href="https://linkedin.com/in/singhjitesh" target="_blank" rel="noopener" class="link-line">LinkedIn</a>
+            <a href="https://github.com/itzjitesh" target="_blank" rel="noopener" class="link-line">GitHub</a>
+          </div>
         </div>
-        <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
-        <button class="btn btn-dark" type="submit">Send message</button>
-      </form>
+        <form class="form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact" />
+          <p hidden><label>Leave empty <input name="bot-field" /></label></p>
+          <label class="field"><input type="text" name="name" placeholder=" " required autocomplete="name" /><span>Your name</span></label>
+          <label class="field"><input type="email" name="email" placeholder=" " required autocomplete="email" /><span>Email</span></label>
+          <label class="field"><textarea name="message" rows="3" placeholder=" " required></textarea><span>Tell me about the role or project</span></label>
+          <button class="btn btn-dark magnetic" type="submit"><span>Send message</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </form>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <p>© <span id="year">2026</span> Jitesh Singh. Designed and built by hand.</p>
-      <p><button class="footer-copy" data-copy="singhjitesh469@gmail.com">singhjitesh469@gmail.com</button></p>
+    <div class="footer-top">
+      <p class="footer-big">Jitesh <em>Singh</em></p>
+      <a href="#top" class="to-top magnetic" aria-label="Back to top">↑</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> · Designed and built by hand</span>
+      <span id="clock">New Delhi</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

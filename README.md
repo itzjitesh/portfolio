@@ -2,16 +2,20 @@
 
 Live: **https://itzjitesh.netlify.app**
 
-A hand-coded static site in plain HTML, CSS and JavaScript. There's no framework and no build step. Every push to `main` deploys to Netlify automatically.
+A hand-coded static site in plain HTML, CSS and JavaScript, with no framework and no build step. Every push to `main` deploys to Netlify.
 
-## Structure
-1. **Hero**: positioning statement, two calls to action and three headline numbers.
-2. **Work**
-   - **01 MediaTek**: website migration, complete setup and performance, with an interactive before/after load comparison.
-   - **02 Novels to Skip**: full-stack product.
-   - **03 Vitals Copilot** (in development) and **04 TOD**.
-3. **About**, **Experience**, **Capabilities** (with certifications, education and recognition), then **Contact** with a Netlify form.
+**Palette:** navy `#14213d`, cream `#f4ede0`, coral `#ff6b5b` (calls to action and highlights). **Type:** Fraunces and Inter.
 
-## Editing
-- All content is in `index.html`. Colours and spacing are CSS variables at the top of `styles.css`.
-- Contact form messages appear in Netlify under **Forms**. Form detection has to be turned on there.
+## Sections and interactions
+- **Hero**: a dot field that reacts to the cursor, a rotating headline word, and magnetic buttons.
+- **Marquee**: speeds up as you scroll.
+- **About**: the statement lights up word by word as you scroll, with animated counters.
+- **01 MediaTek**: a sticky scroll story through migration, complete setup and performance, with an animated visual for each phase.
+- **02 Novels to Skip**: a feature accordion and a flip-card verdict deck using real entries from the site's library.
+- **Experience**: the timeline draws itself as you scroll.
+- **Toolkit**: two skill marquees moving in opposite directions, plus certifications, education and recognition.
+- **Contact**: copy-email button and a Netlify form. Form detection must be enabled in Netlify → Forms.
+- An intro curtain (once per session) and a custom cursor on desktop. Everything respects reduced-motion settings.
+
+## Updating
+Bump the `?v=` number on `styles.css` and `script.js` in `index.html` after editing them, so visitors get the new files straight away.
