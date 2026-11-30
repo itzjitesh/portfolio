@@ -125,23 +125,6 @@ $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
   loop();
 })();
 
-/* ───────── Marquee with scroll velocity ───────── */
-(() => {
-  const track = $("#marquee");
-  if (reduce) return;
-  let x = 0, vel = 0, prev = scrollY;
-  const step = () => {
-    const dy = scrollY - prev; prev = scrollY;
-    vel = lerp(vel, Math.min(Math.abs(dy) * .35, 14), .1);
-    x -= .6 + vel;
-    const half = track.scrollWidth / 2;
-    if (-x >= half) x += half;
-    track.style.transform = `translate3d(${x}px,0,0)`;
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-})();
-
 /* ───────── Reveal on scroll + counters ───────── */
 function countUp(el) {
   const end = +el.dataset.count;
@@ -172,8 +155,12 @@ $$(".tl-item").forEach((el) => io.observe(el));
 /* ───────── Statement: words light up as you scroll ───────── */
 (() => {
   const st = $("#statement");
-  const words = st.textContent.trim().split(/\s+/);
-  st.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(" ");
+  const parts = [];
+  st.childNodes.forEach((n) => {
+    const isEm = n.nodeName === "EM";
+    n.textContent.trim().split(/\s+/).filter(Boolean).forEach((w) => parts.push(`<span class="w${isEm ? " em" : ""}">${w}</span>`));
+  });
+  st.innerHTML = parts.join(" ");
   const spans = $$(".w", st);
   const update = () => {
     const r = st.getBoundingClientRect(), vh = innerHeight;
@@ -277,16 +264,16 @@ const visAnim = (() => {
 /* ───────── Novels to Skip: verdict deck ───────── */
 (() => {
   const books = [
-    { t: "Moby-Dick", a: "Herman Melville", y: 1851, p: 635, v: "Skim it", c: "#ff6b5b",
+    { t: "Moby-Dick", a: "Herman Melville", y: 1851, p: 635, v: "Skim it", c: "dark",
       th: "A captain's obsession with revenge against a white whale drags his whole crew toward destruction.",
       r: "The story is gripping, but half the book is whaling digressions. Read the first 40 chapters and the final chase." },
-    { t: "Pride and Prejudice", a: "Jane Austen", y: 1813, p: 432, v: "Read it", c: "#14213d",
+    { t: "Pride and Prejudice", a: "Jane Austen", y: 1813, p: 432, v: "Read it", c: "light",
       th: "Two proud, quick-to-judge people have to see past first impressions, and their own egos, before they can find each other.",
       r: "The plot is simple. The pleasure is Austen's dialogue and humour, which a summary can't give you." },
-    { t: "Dracula", a: "Bram Stoker", y: 1897, p: 418, v: "Skip it", c: "#ff6b5b",
+    { t: "Dracula", a: "Bram Stoker", y: 1897, p: 418, v: "Skip it", c: "dark",
       th: "A group of friends band together to stop an ancient vampire from spreading through Victorian London.",
       r: "You already know the story from pop culture, and the letter format makes the middle third drag." },
-    { t: "The Great Gatsby", a: "F. Scott Fitzgerald", y: 1925, p: 180, v: "Read it", c: "#14213d",
+    { t: "The Great Gatsby", a: "F. Scott Fitzgerald", y: 1925, p: 180, v: "Read it", c: "light",
       th: "A self-made millionaire builds his whole life around winning back a woman from his past.",
       r: "Under 200 pages, and the prose is the point. It's quicker to read than to argue about skipping." },
   ];
@@ -299,18 +286,18 @@ const visAnim = (() => {
     el.setAttribute("aria-label", `${b.t} by ${b.a}. Press to reveal the verdict.`);
     el.dataset.cursor = "Flip";
     el.innerHTML = `<div class="card-in">
-      <div class="face front" style="--c:${b.c}">
+      <div class="face front cover-${b.c}">
         <p class="meta">${b.y} · ${b.p} pages</p>
         <h4>${b.t}</h4>
         <p class="author">${b.a}</p>
         <p class="theme">${b.th}</p>
-        <span class="tap">Tap to reveal the verdict</span>
+        <span class="tap">Reveal the verdict</span>
       </div>
       <div class="face back">
         <small>The verdict</small>
         <p class="verdict">${b.v}</p>
         <p>${b.r}</p>
-        <p class="pages">Novels to Skip · ${b.t}</p>
+        <p class="pages">From the Novels to Skip library</p>
       </div></div>`;
     deck.appendChild(el);
     return el;

@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script>
     document.documentElement.classList.add("js");
     try { if (sessionStorage.getItem("intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}
@@ -37,7 +37,7 @@
 
   <!-- ─── NAV ─── -->
   <header class="nav" id="nav">
-    <a href="#top" class="logo" aria-label="Jitesh Singh, home">J<em>s</em><i></i></a>
+    <a href="#top" class="logo" aria-label="Jitesh Singh, home">Jitesh <em>Singh</em></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work" data-text="Work"><span>Work</span></a>
       <a href="#about" data-text="About"><span>About</span></a>
@@ -64,7 +64,7 @@
     <section class="hero" id="top">
       <canvas class="hero-canvas" id="dots" aria-hidden="true"></canvas>
       <div class="hero-inner">
-        <p class="hero-label reveal-up"><span class="dot"></span>Senior Web Developer · New Delhi</p>
+        <p class="hero-label reveal-up"><span class="dot"></span>Senior Web Developer <span class="sep"></span> New Delhi, India</p>
         <h1 class="hero-title" aria-label="Web experiences that feel effortless.">
           <span class="ln"><span>Web experiences</span></span>
           <span class="ln"><span>that feel <em class="rotator" id="rotator">effortless.</em></span></span>
@@ -80,18 +80,10 @@
       <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </section>
 
-    <!-- marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee">
-        <span>Website migration</span><i>✦</i><span>Complete setup</span><i>✦</i><span>Performance engineering</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>HubSpot CMS</span><i>✦</i><span>Core Web Vitals</span><i>✦</i>
-        <span>Website migration</span><i>✦</i><span>Complete setup</span><i>✦</i><span>Performance engineering</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>HubSpot CMS</span><i>✦</i><span>Core Web Vitals</span><i>✦</i>
-      </div>
-    </div>
-
     <!-- ─── STATEMENT ─── -->
     <section class="statement-wrap" id="about">
-      <p class="eyebrow">( About )</p>
-      <p class="statement" id="statement">I studied chemistry before I wrote a line of code, and one habit stuck: measure, change one thing, measure again. Over three years and four companies, that habit has become how I migrate websites without breaking them, set them up to last, and make them fast enough that people stay.</p>
+      <p class="eyebrow"><span>01</span>About</p>
+      <p class="statement" id="statement">I studied chemistry before I wrote a line of code, and one habit stuck: <em>measure, change one thing, measure again.</em> Over three years and four companies, that habit has become how I migrate websites without breaking them, set them up to last, and make them fast enough that people stay.</p>
       <dl class="stat-row">
         <div><dd><span data-count="1">0</span>M+</dd><dt>visitors served by my biggest launch</dt></div>
         <div><dd><span data-count="40">0</span>%</dd><dt>faster Largest Contentful Paint</dt></div>
@@ -103,14 +95,14 @@
     <!-- ─── WORK ─── -->
     <section class="work" id="work">
       <header class="work-head">
-        <p class="eyebrow">( Selected work )</p>
+        <p class="eyebrow"><span>02</span>Selected work</p>
         <h2 class="big-title"><span class="ln"><span>Projects that</span></span><span class="ln"><span>carry <em>real traffic.</em></span></span></h2>
       </header>
 
       <!-- 01 MEDIATEK — sticky scroll story -->
       <article class="case" id="mediatek">
         <div class="case-intro">
-          <div class="case-num">01</div>
+          <div class="case-num">Case 01</div>
           <div>
             <p class="case-client">MediaTek · via The Hustler Collective</p>
             <h3 class="case-title">Migrating, setting up and speeding up a site built for a million visitors.</h3>
@@ -200,7 +192,7 @@
       <article class="case case-dark" id="novels">
         <div class="dark-inner">
           <div class="case-intro">
-            <div class="case-num">02</div>
+            <div class="case-num">Case 02</div>
             <div>
               <p class="case-client">Personal product · Live</p>
               <h3 class="case-title">Novels to Skip. <em>Read the summary, skip the book.</em></h3>
@@ -264,7 +256,7 @@
     <!-- ─── EXPERIENCE ─── -->
     <section class="experience" id="experience">
       <header class="work-head">
-        <p class="eyebrow">( Experience )</p>
+        <p class="eyebrow"><span>03</span>Experience</p>
         <h2 class="big-title"><span class="ln"><span>Four companies,</span></span><span class="ln"><span><em>two promotions.</em></span></span></h2>
       </header>
 
@@ -320,18 +312,28 @@
 
     <!-- ─── SKILLS ─── -->
     <section class="skills" aria-label="Skills">
-      <p class="eyebrow center">( Toolkit )</p>
-      <div class="skill-rows" aria-hidden="true">
-        <div class="skill-row"><div class="skill-track">
-          <span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Responsive design</span><span>Accessibility</span><span>jQuery</span><span>Bootstrap</span>
-          <span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Responsive design</span><span>Accessibility</span><span>jQuery</span><span>Bootstrap</span>
-        </div></div>
-        <div class="skill-row reverse"><div class="skill-track">
-          <span>Core Web Vitals</span><span>Lighthouse</span><span>Technical SEO</span><span>HubSpot CMS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>Microsoft IIS</span><span>Git</span>
-          <span>Core Web Vitals</span><span>Lighthouse</span><span>Technical SEO</span><span>HubSpot CMS</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>Microsoft IIS</span><span>Git</span>
-        </div></div>
+      <header class="work-head">
+        <p class="eyebrow"><span>04</span>Toolkit</p>
+        <h2 class="big-title"><span class="ln"><span>The tools I reach for,</span></span><span class="ln"><span><em>every day.</em></span></span></h2>
+      </header>
+      <div class="toolkit">
+        <div class="tk-col">
+          <h4><span>A</span>Front end</h4>
+          <ul><li>JavaScript (ES6+)</li><li>React</li><li>HTML5 &amp; semantic markup</li><li>CSS3 &amp; responsive design</li><li>Accessibility (WCAG basics)</li><li>jQuery · Bootstrap</li></ul>
+        </div>
+        <div class="tk-col">
+          <h4><span>B</span>Performance</h4>
+          <ul><li>Core Web Vitals</li><li>Lighthouse audits</li><li>Critical CSS &amp; lazy-loading</li><li>Technical SEO</li><li>Cross-browser testing</li></ul>
+        </div>
+        <div class="tk-col">
+          <h4><span>C</span>Platforms</h4>
+          <ul><li>HubSpot CMS</li><li>Microsoft IIS</li><li>Netlify · Render</li><li>Git &amp; GitHub</li><li>Postman</li></ul>
+        </div>
+        <div class="tk-col">
+          <h4><span>D</span>Back end</h4>
+          <ul><li>Node.js · Express</li><li>PHP</li><li>MongoDB · Mongoose</li><li>REST APIs</li></ul>
+        </div>
       </div>
-      <p class="sr-only">Skills: JavaScript, React, HTML5, CSS3, responsive design, accessibility, jQuery, Bootstrap, Core Web Vitals, Lighthouse, technical SEO, HubSpot CMS, Node.js, Express, MongoDB, PHP, Microsoft IIS, Git.</p>
 
       <div class="creds">
         <div>
@@ -362,7 +364,7 @@
 
     <!-- ─── CONTACT ─── -->
     <section class="contact" id="contact">
-      <p class="eyebrow">( Contact )</p>
+      <p class="eyebrow"><span>05</span>Contact</p>
       <h2 class="contact-title"><span class="ln"><span>Let's make something</span></span><span class="ln"><span><em>worth visiting.</em></span></span></h2>
       <div class="contact-grid">
         <div>
@@ -397,6 +399,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>
