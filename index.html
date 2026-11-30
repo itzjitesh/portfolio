@@ -1,505 +1,325 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jitesh Singh — Web developer · fast front-ends, full-stack builds</title>
-  <meta name="description" content="Jitesh Singh, Senior Web Developer in New Delhi. Cut LCP 40% on a 1M+ view campaign page. Built Novels to Skip, a full-stack React + Express + MongoDB app with AI features." />
-  <meta name="theme-color" content="#0b0d12" />
+  <title>Jitesh Singh — Senior Web Developer</title>
+  <meta name="description" content="Jitesh Singh, Senior Web Developer in New Delhi. Led the MediaTek website migration, setup and performance work (LCP 4.0s → 2.4s, 1M+ views). Built Novels to Skip, a full-stack reading platform." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://itzjitesh.netlify.app/" />
-  <meta property="og:title" content="Jitesh Singh — Web developer" />
-  <meta property="og:description" content="Fast front-ends and full-stack builds. LCP 4.0s → 2.4s on a 1M+ view page. Builder of Novels to Skip." />
+  <meta property="og:title" content="Jitesh Singh — Senior Web Developer" />
+  <meta property="og:description" content="Fast, considered web experiences. MediaTek migration and performance (LCP −40%), and Novels to Skip." />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    document.documentElement.classList.add("js");
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Jitesh Singh","jobTitle":"Senior Web Developer","worksFor":{"@type":"Organization","name":"The Hustler Collective"},"address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"IN"},"url":"https://itzjitesh.netlify.app/","sameAs":["https://github.com/itzjitesh","https://linkedin.com/in/singhjitesh"]}
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="progress-bar" id="progress" aria-hidden="true"></div>
 
-  <!-- ═════════ TOP BAR ═════════ -->
-  <header class="bar">
-    <a href="#top" class="mark mono" aria-label="Back to top"><span class="c-kw">~/</span>jitesh<span class="caret">_</span></a>
-    <nav class="bar-nav mono" aria-label="Primary">
-      <a href="#work"><span class="c-cm">01</span> work</a>
-      <a href="#skills"><span class="c-cm">02</span> skills</a>
-      <a href="#experience"><span class="c-cm">03</span> experience</a>
-      <a href="#terminal"><span class="c-cm">04</span> terminal</a>
-      <a href="#contact"><span class="c-cm">05</span> contact</a>
-    </nav>
-    <div class="bar-tools">
-      <button class="kbd-btn" id="open-palette" aria-label="Open command menu"><kbd id="kbd-mod">Ctrl</kbd><kbd>K</kbd></button>
-      <button class="menu-btn mono" id="open-menu" aria-label="Open menu">menu</button>
-      <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">
-        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
-      </button>
+  <!-- ─── NAV ─── -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">Jitesh Singh</a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-blue btn-xs nav-cta">Get in touch</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </div>
   </header>
 
   <main id="main">
-    <!-- ═════════ HERO ═════════ -->
+
+    <!-- ─── HERO ─── -->
     <section class="hero" id="top">
-      <div class="hero-meta mono">
-        <span><i class="live"></i> open to full-stack &amp; front-end roles</span>
-        <span id="clock">New Delhi</span>
+      <p class="eyebrow">Senior Web Developer · New Delhi</p>
+      <h1>Fast, considered<br />web experiences.</h1>
+      <p class="hero-sub">I lead front-end development for high-traffic brand websites at The Hustler Collective, from migration and setup to the last millisecond of performance.</p>
+      <div class="cta-row">
+        <a href="#work" class="btn btn-blue">View my work</a>
+        <a href="#contact" class="link-arrow">Get in touch</a>
       </div>
 
-      <div class="hero-grid">
-        <div>
-          <p class="hello mono"><span class="c-cm">// hello, I'm</span> <span class="c-fn">Jitesh Singh</span><span class="c-dim">()</span></p>
-          <h1 class="hero-title">
-            <span class="line">I make the web</span>
-            <span class="line"><span class="c-num">faster</span><span class="c-dim">,</span> and I</span>
-            <span class="line">ship it <span class="c-str">end&#8209;to&#8209;end.</span></span>
-          </h1>
-          <p class="hero-intro">
-            Senior Web Developer at The Hustler Collective, New Delhi. I lead front-end builds for high-traffic campaign pages,
-            obsess over Core Web Vitals, and build full-stack apps on my own time.
-          </p>
-          <div class="hero-cta">
-            <a href="#work" class="btn btn-solid">View my work <span aria-hidden="true">↓</span></a>
-            <button class="btn btn-line" data-copy="singhjitesh469@gmail.com">Copy email</button>
-            <a href="#terminal" class="btn btn-ghost mono">&gt;_ try the terminal</a>
-          </div>
-        </div>
-
-        <!-- code window -->
-        <div class="code-win" aria-label="About me, written as code">
-          <div class="win-bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="win-tabs" role="tablist" aria-label="Files">
-              <button role="tab" aria-selected="true" data-file="profile">profile.ts</button>
-              <button role="tab" aria-selected="false" data-file="stack">stack.json</button>
-              <button role="tab" aria-selected="false" data-file="now">now.md</button>
-            </div>
-          </div>
-          <pre class="code" id="code-view" tabindex="0"></pre>
-          <div class="win-status mono"><span id="code-lang">TypeScript</span><span>UTF-8</span><span class="c-str">● saved</span></div>
-        </div>
-      </div>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track mono">
-          <span><b class="c-num">LCP</b> 4.0s → 2.4s</span><span><b class="c-num">CLS</b> 0.16 → 0.06</span><span><b class="c-str">1M+</b> page views</span><span><b class="c-kw">30</b> book summaries live</span><span><b class="c-fn">React</b> · Node · Express · MongoDB</span><span><b class="c-type">HubSpot CMS</b> certified</span><span><b class="c-cm">promoted</b> twice at THC</span>
-          <span><b class="c-num">LCP</b> 4.0s → 2.4s</span><span><b class="c-num">CLS</b> 0.16 → 0.06</span><span><b class="c-str">1M+</b> page views</span><span><b class="c-kw">30</b> book summaries live</span><span><b class="c-fn">React</b> · Node · Express · MongoDB</span><span><b class="c-type">HubSpot CMS</b> certified</span><span><b class="c-cm">promoted</b> twice at THC</span>
-        </div>
-      </div>
+      <dl class="hero-stats">
+        <div><dd>1M+</dd><dt>views on the MediaTek site</dt></div>
+        <div><dd>40%</dd><dt>faster Largest Contentful Paint</dt></div>
+        <div><dd>3+</dd><dt>years building for the web</dt></div>
+      </dl>
     </section>
 
-    <!-- ═════════ WORK ═════════ -->
-    <section class="section" id="work">
-      <header class="sec-head">
-        <p class="mono c-cm">// 01</p>
-        <h2>Selected work</h2>
-        <p class="mono sec-note">3 projects · 1 shipped at scale · 1 live full-stack app · 1 in progress</p>
+    <!-- ─── WORK ─── -->
+    <section id="work" class="work">
+      <header class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Work that ships,<br />and holds up under traffic.</h2>
       </header>
 
-      <!-- CASE: NOVELS TO SKIP -->
-      <article class="case" id="novels">
-        <div class="case-head">
-          <span class="case-no mono">01</span>
-          <div>
-            <p class="mono kicker"><span class="pill pill-live">● live</span> Full-stack · Personal project · 2026</p>
-            <h3>Novels to Skip</h3>
-            <p class="tagline">Read the summary. Skip the book.</p>
+      <!-- 01 · MEDIATEK -->
+      <article class="tile tile-light" id="mediatek">
+        <div class="tile-head">
+          <p class="tile-kicker">01 · The Hustler Collective</p>
+          <h3>MediaTek</h3>
+          <p class="tile-sub">Website migration, complete setup and performance engineering.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-no">01</span>
+            <h4>Migration</h4>
+            <p>Led the migration of the MediaTek website to its new setup, keeping content, layouts and campaign pages intact through the move.</p>
           </div>
-          <div class="case-links">
-            <a class="btn btn-solid btn-sm" href="https://bookskips.onrender.com" target="_blank" rel="noopener">Open live app ↗</a>
-            <a class="btn btn-line btn-sm" href="https://github.com/itzjitesh/Novels-to-Skip" target="_blank" rel="noopener">Source code</a>
+          <div class="pillar">
+            <span class="pillar-no">02</span>
+            <h4>Complete setup</h4>
+            <p>Owned the full environment end to end: build, configuration, production deployment and release, so the site could go live and stay stable.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-no">03</span>
+            <h4>Performance</h4>
+            <p>Audited with Lighthouse and Core Web Vitals, then optimised images, inlined critical CSS, lazy-loaded below the fold and removed layout shift.</p>
           </div>
         </div>
 
-        <div class="case-body">
-          <div class="case-copy">
-            <p class="lead">A community site for honest novel summaries. Each book gets the key points, a spoiler-safe story, the ending behind a reveal button, and a verdict: <span class="v v-skip">Skip it</span> <span class="v v-skim">Skim it</span> <span class="v v-read">Read it</span></p>
-            <dl class="stats-row">
-              <div><dt>starter summaries</dt><dd class="c-num" data-count="30">30</dd></div>
-              <div><dt>app pages</dt><dd class="c-fn" data-count="13">13</dd></div>
-              <div><dt>data models</dt><dd class="c-kw" data-count="5">5</dd></div>
-              <div><dt>automated tests</dt><dd class="c-str"><span data-count="20">20</span>+</dd></div>
-            </dl>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Readers want to know whether a book is worth their hours before they commit. Summary sites are either thin or full of spoilers.</dd></div>
-              <div><dt>What I built</dt><dd>The whole product: a React front end, an Express + MongoDB API, auth, a moderation workflow, server-rendered SEO, and optional AI features, deployed free on Render with MongoDB Atlas.</dd></div>
-              <div><dt>Stack</dt><dd>React 18 · Vite · React Router · TanStack Query · Node 22 · Express · Mongoose · zod · JWT (httpOnly cookies) · Gemini / Claude API</dd></div>
-            </dl>
-          </div>
+        <dl class="metrics">
+          <div><dt>Largest Contentful Paint</dt><dd>2.4<small>s</small></dd><p>from 4.0s</p></div>
+          <div><dt>Cumulative Layout Shift</dt><dd>0.06</dd><p>from 0.16</p></div>
+          <div><dt>Page load time</dt><dd>−30<small>%</small></dd><p>after optimisation</p></div>
+          <div><dt>Views</dt><dd>1M<small>+</small></dd><p>on the campaign page</p></div>
+        </dl>
 
-          <!-- interactive feature explorer -->
-          <div class="explorer">
-            <div class="ex-tabs mono" role="tablist" aria-label="Novels to Skip features">
-              <button role="tab" aria-selected="true" data-ex="readers">readers</button>
-              <button role="tab" aria-selected="false" data-ex="writers">writers</button>
-              <button role="tab" aria-selected="false" data-ex="admins">admins</button>
-              <button role="tab" aria-selected="false" data-ex="ai">ai</button>
-              <button role="tab" aria-selected="false" data-ex="security">security</button>
+        <!-- refined before/after load comparison -->
+        <figure class="compare" aria-label="Page load before and after optimisation">
+          <div class="compare-top">
+            <div class="segmented" role="tablist" aria-label="Version">
+              <button role="tab" aria-selected="true" data-mode="before">Before</button>
+              <button role="tab" aria-selected="false" data-mode="after">After</button>
             </div>
-            <div class="ex-panel" id="ex-panel" role="tabpanel"></div>
-
-            <!-- moderation diff demo -->
-            <div class="diff">
-              <div class="diff-head mono">
-                <span><span class="c-cm">EditRequest</span> · suggested change <span class="c-dim">(example)</span></span>
-                <span class="diff-status" id="diff-status">pending review</span>
-              </div>
-              <pre class="diff-body mono"><span class="d-ctx">  title:    "A Classic Novel"</span>
-<span class="d-del">- verdict:  "Skim it"</span>
-<span class="d-add">+ verdict:  "Read it"</span>
-<span class="d-del">- keyPoints: 4</span>
-<span class="d-add">+ keyPoints: 6</span>
-<span class="d-ctx">  author:   "community writer"</span></pre>
-              <div class="diff-actions">
-                <button class="btn btn-sm btn-pub" data-diff="publish">Publish</button>
-                <button class="btn btn-sm btn-line" data-diff="decline">Decline</button>
-                <span class="mono c-cm diff-hint">← admins review every edit side by side</span>
-              </div>
-            </div>
+            <button class="link-arrow replay" id="sim-play">Replay</button>
           </div>
-        </div>
-      </article>
-
-      <!-- CASE: MEDIATEK -->
-      <article class="case" id="mediatek">
-        <div class="case-head">
-          <span class="case-no mono">02</span>
-          <div>
-            <p class="mono kicker"><span class="pill pill-perf">perf</span> Front end · The Hustler Collective · 2025</p>
-            <h3>MediaTek campaign page</h3>
-            <p class="tagline">1M+ views. 40% faster LCP.</p>
-          </div>
-        </div>
-
-        <div class="case-body">
-          <div class="case-copy">
-            <p class="lead">A launch page heading for a million-plus visitors, loading in four seconds on a typical phone. I led the front end and got it down to 2.4s.</p>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>The hero image was the LCP element and arrived late. Render-blocking CSS and scripts held up the first paint, and late content pushed the layout around.</dd></div>
-              <div><dt>What I did</dt><dd>Optimised and preloaded the hero image, inlined critical CSS, lazy-loaded everything below the fold, deferred non-critical JS, and reserved space for late-arriving content.</dd></div>
-              <div><dt>Result</dt><dd><strong class="c-str">LCP −40%</strong> (4.0s → 2.4s) · <strong class="c-str">CLS −62%</strong> (0.16 → 0.06) · <strong class="c-str">load −30%</strong></dd></div>
-              <div><dt>Stack</dt><dd>HTML · CSS · JavaScript · Lighthouse · Core Web Vitals · Microsoft IIS</dd></div>
-            </dl>
-          </div>
-
-          <figure class="sim" aria-label="Interactive page-load comparison">
-            <div class="sim-top">
-              <div class="seg mono" role="tablist" aria-label="Version">
-                <button role="tab" aria-selected="true" data-mode="before">before</button>
-                <button role="tab" aria-selected="false" data-mode="after">after</button>
-              </div>
-              <button class="play mono" id="sim-play" aria-label="Play page load">▶ run</button>
-            </div>
-            <div class="phone">
+          <div class="compare-stage">
+            <div class="device">
               <div class="pg" id="pg">
                 <div class="pg-nav" data-t-before="600" data-t-after="300"></div>
-                <div class="pg-banner" data-t-before="2200" data-t-after="1200">Limited offer</div>
+                <div class="pg-banner" data-t-before="2200" data-t-after="1200"></div>
                 <div class="pg-flow">
-                  <div class="pg-hero" data-t-before="4000" data-t-after="2400"><span class="lcp-tag mono">LCP</span></div>
+                  <div class="pg-hero" data-t-before="4000" data-t-after="2400"></div>
                   <div class="pg-text" data-t-before="1400" data-t-after="700"><i></i><i></i><i class="short"></i></div>
                   <div class="pg-btn" data-t-before="1600" data-t-after="800"></div>
                 </div>
               </div>
             </div>
-            <input type="range" id="sim-range" min="0" max="4500" step="10" value="0" aria-label="Time since navigation in milliseconds" />
-            <div class="sim-read mono">
-              <span>t = <b id="r-time">0.00s</b></span>
-              <span>LCP <b id="r-lcp">—</b></span>
-              <span>CLS <b id="r-cls">0.00</b></span>
-            </div>
-            <figcaption class="mono">Drag to scrub through the load. A simplified reconstruction of the real fixes.</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- CASE: VITALS COPILOT -->
-      <article class="case" id="vitals-copilot">
-        <div class="case-head">
-          <span class="case-no mono">03</span>
-          <div>
-            <p class="mono kicker"><span class="pill pill-wip">in progress</span> AI integration · Personal · 2026</p>
-            <h3>Vitals Copilot</h3>
-            <p class="tagline">My performance work, as an AI product.</p>
-          </div>
-        </div>
-        <div class="case-body">
-          <div class="case-copy">
-            <p class="lead">Paste a URL and get Core Web Vitals fixes for <em>that</em> page, with code, not generic advice.</p>
-            <dl class="facts">
-              <div><dt>How it works</dt><dd>It pulls lab and field data from the PageSpeed Insights API. An LLM agent uses tool calls to inspect the failing audits, retrieves matching guidance from web.dev docs and my own fix notes, and writes specific, cited fixes.</dd></div>
-              <div><dt>How I'll measure it</dt><dd>An evaluation set of 50 real pages, checking whether each fix targets the right failing audit, plus latency and cost per audit. Results go here once they're in.</dd></div>
-              <div><dt>Stack</dt><dd>React · Node.js / Express · LLM API (tool calling) · embeddings + vector search · Netlify Functions</dd></div>
-            </dl>
-          </div>
-          <div class="arch">
-            <p class="mono arch-label c-cm">// pipeline</p>
-            <ol class="flow">
-              <li><span class="mono c-num">01</span> URL input <small>React UI</small></li>
-              <li><span class="mono c-num">02</span> PageSpeed Insights API <small>lab + field data</small></li>
-              <li><span class="mono c-num">03</span> Agent with tool calls <small>picks failing audits</small></li>
-              <li><span class="mono c-num">04</span> Retrieval <small>web.dev + fix notes</small></li>
-              <li><span class="mono c-num">05</span> Cited fixes + code <small>streamed to UI</small></li>
-            </ol>
-            <div class="progress-list mono">
-              <div><span>API + data layer</span><span class="c-type">planned</span></div>
-              <div><span>Retrieval + agent</span><span class="c-cm">next</span></div>
-              <div><span>Eval set (50 pages)</span><span class="c-cm">next</span></div>
+            <div class="readout">
+              <div><span>Time</span><b id="r-time">0.0s</b></div>
+              <div><span>LCP</span><b id="r-lcp">—</b></div>
+              <div><span>CLS</span><b id="r-cls">0.00</b></div>
+              <input type="range" id="sim-range" min="0" max="4500" step="10" value="0" aria-label="Time since navigation" />
+              <p class="fine">Drag to scrub through the load. A simplified illustration of the real fixes.</p>
             </div>
           </div>
-        </div>
-      </article>
+        </figure>
 
-      <div class="earlier">
-        <p class="mono kicker">Also shipped</p>
-        <ul class="index">
-          <li>
-            <a href="https://tod.onrender.com" target="_blank" rel="noopener">
-              <span class="ix-name">TOD</span>
-              <span class="ix-desc">Node + Express web app with a REST API, deployed on Render</span>
-              <span class="ix-tags mono">JavaScript · Node · REST</span>
-              <span class="ix-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/itzjitesh" target="_blank" rel="noopener">
-              <span class="ix-name">GitHub</span>
-              <span class="ix-desc">25+ public repos: experiments, side projects and source code</span>
-              <span class="ix-tags mono">@itzjitesh</span>
-              <span class="ix-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
+        <ul class="checklist">
+          <li>Optimised and preloaded the hero image, the page's LCP element</li>
+          <li>Inlined critical CSS and deferred render-blocking scripts</li>
+          <li>Lazy-loaded below-the-fold media</li>
+          <li>Reserved space for late content to stop layout shift</li>
+          <li>Improved technical SEO and checked across browsers</li>
+          <li>Verified every change against Lighthouse and Core Web Vitals</li>
         </ul>
-      </div>
-    </section>
+      </article>
 
-    <!-- ═════════ SKILLS ═════════ -->
-    <section class="section" id="skills">
-      <header class="sec-head">
-        <p class="mono c-cm">// 02</p>
-        <h2>Skills, honestly rated</h2>
-        <p class="mono sec-note">Click a filter. Hover a skill to see where I've used it.</p>
-      </header>
-
-      <div class="skill-bar">
-        <div class="filters mono" role="group" aria-label="Filter skills">
-          <button aria-pressed="true" data-filter="all">all</button>
-          <button aria-pressed="false" data-filter="frontend">frontend</button>
-          <button aria-pressed="false" data-filter="backend">backend</button>
-          <button aria-pressed="false" data-filter="perf">performance</button>
-          <button aria-pressed="false" data-filter="tools">tools &amp; platforms</button>
-        </div>
-        <div class="legend mono">
-          <span><i class="lv lv3"></i> daily use</span>
-          <span><i class="lv lv2"></i> shipped with it</span>
-          <span><i class="lv lv1"></i> familiar / growing</span>
-        </div>
-      </div>
-
-      <div class="skills-grid" id="skills-grid"></div>
-      <div class="skill-detail mono" id="skill-detail" aria-live="polite"><span class="c-cm">// hover or focus a skill</span></div>
-
-      <div class="certs">
-        <div class="cert"><span class="mono c-str">✓ certified</span><p>HubSpot CMS Developer</p></div>
-        <div class="cert"><span class="mono c-str">✓ certified</span><p>Node.js: The Complete Guide to Build RESTful APIs</p></div>
-        <div class="cert"><span class="mono c-type">◐ in progress</span><p>Meta Front-End Developer Professional Certificate</p></div>
-      </div>
-    </section>
-
-    <!-- ═════════ EXPERIENCE ═════════ -->
-    <section class="section" id="experience">
-      <header class="sec-head">
-        <p class="mono c-cm">// 03</p>
-        <h2>Experience</h2>
-        <p class="mono sec-note">4 companies · 2 promotions · click a role for details</p>
-      </header>
-
-      <div class="xp">
-        <details class="xp-item" open>
-          <summary>
-            <span class="mono xp-when">Jan 2024 — now</span>
-            <span class="xp-co">The Hustler Collective</span>
-            <span class="xp-role">Senior Web Developer</span>
-            <span class="xp-toggle mono" aria-hidden="true">+</span>
-          </summary>
-          <div class="xp-body">
-            <ol class="ladder mono">
-              <li class="on"><b>Senior Web Developer</b><span>Apr 2026</span></li>
-              <li><b>Web Developer</b><span>Oct 2025</span></li>
-              <li><b>Junior Web Developer</b><span>Jan 2024</span></li>
-            </ol>
-            <ul class="bullets">
-              <li>Led front-end work on the MediaTek campaign page (1M+ views): <b class="c-str">LCP 4.0s → 2.4s</b>, <b class="c-str">CLS 0.16 → 0.06</b>, load time −30%.</li>
-              <li>Lead front-end development of responsive web apps and high-traffic campaign pages, mainly in React and modern JavaScript.</li>
-              <li>Built reusable UI components and templates, client-side routing, form handling and API integrations with PHP and Node/Express services.</li>
-              <li>Manage production deployments on Microsoft IIS and support releases. I ship performance and SEO improvements as part of each one.</li>
-              <li>Maintain Git workflows, review code and mentor junior developers.</li>
-            </ul>
-            <p class="tags mono">React · JavaScript · HTML5 · CSS3 · Bootstrap · PHP · HubSpot CMS · Node.js · MongoDB · IIS · Git</p>
+      <!-- 02 · NOVELS TO SKIP -->
+      <article class="tile tile-dark" id="novels">
+        <div class="tile-head center">
+          <p class="tile-kicker">02 · Personal product · Live</p>
+          <h3>Novels to Skip</h3>
+          <p class="tile-sub">Read the summary. Skip the book.</p>
+          <div class="cta-row center">
+            <a href="https://bookskips.onrender.com" target="_blank" rel="noopener" class="btn btn-blue">Visit the site</a>
+            <a href="https://github.com/itzjitesh/Novels-to-Skip" target="_blank" rel="noopener" class="link-arrow on-dark">View the source</a>
           </div>
-        </details>
+        </div>
 
-        <details class="xp-item">
-          <summary>
-            <span class="mono xp-when">Mar 2023 — Jan 2024</span>
-            <span class="xp-co">The Webplant Pvt. Ltd.</span>
-            <span class="xp-role">Web Developer · HubSpot CMS</span>
-            <span class="xp-toggle mono" aria-hidden="true">+</span>
-          </summary>
-          <div class="xp-body">
-            <ul class="bullets">
+        <p class="tile-lead">A full-stack platform for honest novel summaries. Every book has key points, a spoiler-safe story, an ending behind a reveal, and a clear verdict: skip it, skim it or read it. I designed, built and deployed the whole product myself.</p>
+
+        <div class="features">
+          <div class="feature"><h4>Community writing</h4><p>Any member can write a summary. Drafts autosave, and every submission goes through review before it's published.</p></div>
+          <div class="feature"><h4>Editorial moderation</h4><p>An admin dashboard with a review queue and side-by-side diffs for suggested edits, with warnings when a summary has changed since.</p></div>
+          <div class="feature"><h4>AI, where it helps</h4><p>Ask questions about a book without spoilers, get next-read picks from the site's own library, or start from an AI draft.</p></div>
+          <div class="feature"><h4>A considered reading experience</h4><p>Quick search, reading settings, shelves, ratings and comments, with smooth page transitions that respect reduced motion.</p></div>
+          <div class="feature"><h4>Secure by default</h4><p>httpOnly cookie sessions, hashed passwords, rate limiting, a content security policy and validation on every input.</p></div>
+          <div class="feature"><h4>Built to be found</h4><p>Server-rendered SEO tags, structured data and a sitemap for every summary.</p></div>
+        </div>
+
+        <dl class="tile-facts">
+          <div><dd>30</dd><dt>summaries at launch</dt></div>
+          <div><dd>13</dd><dt>pages</dt></div>
+          <div><dd>20+</dd><dt>automated tests</dt></div>
+        </dl>
+        <p class="stack-line">React 18 · Vite · TanStack Query · Node.js · Express · MongoDB · Gemini / Claude API · Render</p>
+      </article>
+
+      <!-- MORE -->
+      <div class="more">
+        <article class="mini">
+          <p class="tile-kicker">03 · In development</p>
+          <h3>Vitals Copilot</h3>
+          <p>An AI assistant that reads a page's Core Web Vitals data and suggests specific, cited fixes. My performance work, turned into a product.</p>
+        </article>
+        <a class="mini mini-link" href="https://tod.onrender.com" target="_blank" rel="noopener">
+          <p class="tile-kicker">04 · Live</p>
+          <h3>TOD</h3>
+          <p>A Node.js and Express web application with a REST API, deployed on Render.</p>
+          <span class="link-arrow">Visit</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT ─── -->
+    <section id="about" class="about">
+      <p class="eyebrow">About</p>
+      <p class="statement">I studied chemistry before I wrote code. The habit stayed with me: <span class="soft">measure, change one thing, measure again.</span> It's how I migrate sites without breaking them and how I make slow pages fast.</p>
+      <div class="about-grid">
+        <div><h4>Front-end leadership</h4><p>I lead builds for responsive web apps and high-traffic campaign pages, review code and mentor junior developers.</p></div>
+        <div><h4>Performance first</h4><p>Lighthouse and real-user data come before opinions. A fix isn't finished until the numbers move.</p></div>
+        <div><h4>End-to-end ownership</h4><p>From setup and migration to production releases, I take projects all the way live.</p></div>
+      </div>
+    </section>
+
+    <!-- ─── EXPERIENCE ─── -->
+    <section id="experience" class="experience">
+      <header class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Four companies.<br />Two promotions.</h2>
+      </header>
+
+      <div class="roles">
+        <div class="role">
+          <div class="role-meta"><p class="role-date">2024 — Present</p></div>
+          <div class="role-main">
+            <h3>The Hustler Collective</h3>
+            <p class="role-title">Senior Web Developer <span>· promoted from Web Developer and Junior Web Developer</span></p>
+            <ul>
+              <li>Led the MediaTek website migration, setup and performance work, reaching 1M+ views with LCP down 40%.</li>
+              <li>Lead front-end development of responsive web apps and campaign pages in React and modern JavaScript.</li>
+              <li>Build reusable components and templates, routing, forms and API integrations with PHP and Node.js services.</li>
+              <li>Manage production deployments on Microsoft IIS, run code reviews and mentor junior developers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-meta"><p class="role-date">2023 — 2024</p></div>
+          <div class="role-main">
+            <h3>The Webplant Pvt. Ltd.</h3>
+            <p class="role-title">Web Developer, HubSpot CMS</p>
+            <ul>
               <li>Built landing pages and ran blog and template migrations to HubSpot CMS.</li>
-              <li>Created responsive interfaces with HTML5, CSS3, JavaScript and jQuery.</li>
-              <li>Wrote reusable, efficient code with cross-browser compatibility and performance in mind.</li>
+              <li>Delivered responsive, cross-browser interfaces with HTML, CSS, JavaScript and jQuery.</li>
             </ul>
-            <p class="tags mono">HubSpot CMS · HubL · HTML5 · CSS3 · JavaScript · jQuery</p>
           </div>
-        </details>
+        </div>
+        <div class="role">
+          <div class="role-meta"><p class="role-date">2023</p></div>
+          <div class="role-main">
+            <h3>JanBask Consulting</h3>
+            <p class="role-title">Software Developer Intern</p>
+            <ul><li>Built RESTful APIs in the MVC pattern with Node.js, Express and MongoDB.</li></ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-meta"><p class="role-date">2022 — 2023</p></div>
+          <div class="role-main">
+            <h3>The Tann Mann Gaadi</h3>
+            <p class="role-title">Full Stack Developer Intern</p>
+            <ul><li>Built back-end APIs and front-end features with Node.js, Express and MongoDB.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <details class="xp-item">
-          <summary>
-            <span class="mono xp-when">Feb 2023 — Mar 2023</span>
-            <span class="xp-co">JanBask Consulting</span>
-            <span class="xp-role">Software Developer Intern</span>
-            <span class="xp-toggle mono" aria-hidden="true">+</span>
-          </summary>
-          <div class="xp-body">
-            <ul class="bullets">
-              <li>Built and maintained a Node.js web application to client guidelines.</li>
-              <li>Wrote RESTful back-end APIs in the MVC pattern with Express and MongoDB.</li>
-              <li>Worked with stakeholders to define problems and turn them into requirements.</li>
-            </ul>
-            <p class="tags mono">Node.js · Express · MongoDB · REST · MVC</p>
-          </div>
-        </details>
-
-        <details class="xp-item">
-          <summary>
-            <span class="mono xp-when">Nov 2022 — Jan 2023</span>
-            <span class="xp-co">The Tann Mann Gaadi</span>
-            <span class="xp-role">Full Stack Developer Intern</span>
-            <span class="xp-toggle mono" aria-hidden="true">+</span>
-          </summary>
-          <div class="xp-body">
-            <ul class="bullets">
-              <li>Helped build back-end APIs in Node/Express and front-end features for early product releases.</li>
-              <li>Implemented UI components and CRUD integration with MongoDB.</li>
-            </ul>
-            <p class="tags mono">Node.js · Express · MongoDB · JavaScript · HTML · CSS</p>
-          </div>
-        </details>
+    <!-- ─── CAPABILITIES ─── -->
+    <section class="capabilities">
+      <header class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2>The toolkit.</h2>
+      </header>
+      <div class="cap-grid">
+        <div><h4>Front end</h4><ul><li>JavaScript (ES6+)</li><li>React</li><li>HTML5 &amp; CSS3</li><li>Responsive design</li><li>Accessibility basics</li><li>jQuery, Bootstrap</li></ul></div>
+        <div><h4>Performance</h4><ul><li>Core Web Vitals</li><li>Lighthouse audits</li><li>Technical SEO</li><li>Cross-browser testing</li></ul></div>
+        <div><h4>Platforms</h4><ul><li>HubSpot CMS</li><li>Microsoft IIS</li><li>Netlify, Render</li><li>Git &amp; GitHub</li></ul></div>
+        <div><h4>Back end</h4><ul><li>Node.js, Express</li><li>PHP</li><li>MongoDB, Mongoose</li><li>REST APIs</li></ul></div>
       </div>
 
-      <div class="beyond">
-        <div class="edu">
-          <p class="mono c-cm">// education</p>
-          <div class="edu-row"><b>B.Sc. (H) Chemistry</b><span>Sri Venkateswara College, University of Delhi</span><span class="mono c-num">2019 · 8.46 SGPA</span></div>
-          <div class="edu-row"><b>CBSE Class XII</b><span>GSV Sarvodaya Bal Vidyalaya, Delhi</span><span class="mono c-num">2016 · 94%</span></div>
-        </div>
-        <div class="off">
-          <p class="mono c-cm">// off the keyboard</p>
+      <div class="credentials">
+        <div>
+          <h4>Certifications</h4>
           <ul>
-            <li><span class="c-type">★</span> Medal for public speaking, ISKCON Temple Auditorium</li>
-            <li><span class="c-type">★</span> Event Coordinator, Nexus cultural festival, Sri Venkateswara College</li>
-            <li><span class="c-type">★</span> Vice-captain, Chemistry department cricket team</li>
-            <li><span class="c-fn">♟</span> Chess player · writer on Quora · TED talks, history and self-development books</li>
+            <li>Certified HubSpot CMS Developer</li>
+            <li>Node.js: The Complete Guide to Build RESTful APIs</li>
+            <li>Meta Front-End Developer Professional Certificate <span class="muted">(in progress)</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Education</h4>
+          <ul>
+            <li>B.Sc. (Hons) Chemistry, Sri Venkateswara College, University of Delhi <span class="muted">· 8.46 SGPA</span></li>
+            <li>CBSE Class XII <span class="muted">· 94%</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Recognition</h4>
+          <ul>
+            <li>Medal for public speaking</li>
+            <li>Event Coordinator, Nexus cultural festival</li>
+            <li>Vice-captain, department cricket team</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ═════════ TERMINAL ═════════ -->
-    <section class="section" id="terminal">
-      <header class="sec-head">
-        <p class="mono c-cm">// 04</p>
-        <h2>Ask my terminal</h2>
-        <p class="mono sec-note">Type <span class="c-str">help</span> to see commands. Tab completes, ↑ recalls.</p>
-      </header>
-      <div class="term" id="term">
-        <div class="win-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="mono term-title">jitesh@portfolio: ~</span>
-        </div>
-        <div class="term-out mono" id="term-out" aria-live="polite"></div>
-        <form class="term-in mono" id="term-form" autocomplete="off">
-          <label for="term-input"><span class="c-str">jitesh@portfolio</span><span class="c-dim">:</span><span class="c-fn">~</span><span class="c-dim">$</span></label>
-          <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
-        </form>
-        <div class="term-chips mono" aria-label="Suggested commands">
-          <button data-cmd="whoami">whoami</button>
-          <button data-cmd="projects">projects</button>
-          <button data-cmd="skills">skills</button>
-          <button data-cmd="perf">perf</button>
-          <button data-cmd="contact">contact</button>
-          <button data-cmd="sudo hire jitesh">sudo hire jitesh</button>
-        </div>
+    <!-- ─── CONTACT ─── -->
+    <section id="contact" class="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something<br />people remember.</h2>
+      <p class="hero-sub">Open to senior front-end and full-stack roles. Based in New Delhi and open to relocating.</p>
+      <div class="cta-row center">
+        <a href="mailto:singhjitesh469@gmail.com" class="btn btn-blue">Email me</a>
+        <a href="https://linkedin.com/in/singhjitesh" target="_blank" rel="noopener" class="link-arrow">LinkedIn</a>
+        <a href="https://github.com/itzjitesh" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
       </div>
-    </section>
 
-    <!-- ═════════ ABOUT ═════════ -->
-    <section class="section about" id="about">
-      <div class="about-grid">
-        <p class="statement">
-          <span class="c-cm mono small">// about</span><br />
-          I studied chemistry, not computer science. The lab habit stuck: <span class="c-fn">measure</span>, change one variable,
-          <span class="c-fn">measure again</span>. That's how I fix slow pages, and it's how I'm learning everything else.
-        </p>
-        <div class="principles">
-          <div><p class="mono c-num">01 — measure first</p><p>Lighthouse and real-user data before hunches. It isn't fixed until the numbers move.</p></div>
-          <div><p class="mono c-num">02 — ship the whole thing</p><p>From the data model to the deploy, I take projects to production myself.</p></div>
-          <div><p class="mono c-num">03 — keep learning in public</p><p>I'm working through JavaScript from basics to advanced and rebuilding my Node and React depth, one project at a time.</p></div>
+      <form class="form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave empty <input name="bot-field" /></label></p>
+        <div class="form-row">
+          <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name" /></label>
+          <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
         </div>
-      </div>
-    </section>
-
-    <!-- ═════════ CONTACT ═════════ -->
-    <section class="section contact" id="contact">
-      <p class="mono c-cm">// 05</p>
-      <h2 class="contact-title">Let's build something<br /><span class="c-num">fast.</span></h2>
-      <div class="contact-grid">
-        <div class="contact-links">
-          <button class="big-link" data-copy="singhjitesh469@gmail.com"><span>singhjitesh469@gmail.com</span><span class="mono hint">copy</span></button>
-          <a class="big-link" href="https://linkedin.com/in/singhjitesh" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono hint">↗</span></a>
-          <a class="big-link" href="https://github.com/itzjitesh" target="_blank" rel="noopener"><span>GitHub</span><span class="mono hint">↗</span></a>
-          <p class="mono c-cm">// based in New Delhi · open to relocating for the right role</p>
-        </div>
-        <form class="form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact" />
-          <p hidden><label>Leave empty <input name="bot-field" /></label></p>
-          <div class="field"><input id="f-name" type="text" name="name" placeholder=" " required autocomplete="name" /><label for="f-name">your name</label></div>
-          <div class="field"><input id="f-email" type="email" name="email" placeholder=" " required autocomplete="email" /><label for="f-email">email</label></div>
-          <div class="field"><textarea id="f-msg" name="message" rows="4" placeholder=" " required></textarea><label for="f-msg">what are you hiring for?</label></div>
-          <button class="btn btn-solid" type="submit">send() <span aria-hidden="true">→</span></button>
-        </form>
-      </div>
+        <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+        <button class="btn btn-dark" type="submit">Send message</button>
+      </form>
     </section>
   </main>
 
-  <footer class="foot mono">
-    <span>© <span id="year">2026</span> Jitesh Singh</span>
-    <span class="c-cm">// hand-coded · no framework · no template · deployed on Netlify</span>
-    <a href="#top">top ↑</a>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© <span id="year">2026</span> Jitesh Singh. Designed and built by hand.</p>
+      <p><button class="footer-copy" data-copy="singhjitesh469@gmail.com">singhjitesh469@gmail.com</button></p>
+    </div>
   </footer>
 
-  <!-- command palette -->
-  <div class="palette" id="palette" hidden>
-    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command menu">
-      <input id="palette-input" type="text" placeholder="Type a command or search…" autocomplete="off" aria-controls="palette-list" />
-      <ul id="palette-list" role="listbox"></ul>
-      <p class="palette-foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></p>
-    </div>
-  </div>
-
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js" defer></script>
 </body>
 </html>

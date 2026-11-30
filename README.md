@@ -2,19 +2,16 @@
 
 Live: **https://itzjitesh.netlify.app**
 
-Hand-coded static site: plain HTML, CSS and JavaScript. No framework, no build step. Deployed on Netlify; every push to `main` goes live automatically.
+A hand-coded static site in plain HTML, CSS and JavaScript. There's no framework and no build step. Every push to `main` deploys to Netlify automatically.
 
-## What's inside
-- **Editor-style hero**: a code window with `profile.ts`, `stack.json` and `now.md` tabs.
-- **Novels to Skip case study**: a feature explorer (readers, writers, admins, AI, security) and an interactive moderation diff you can publish or decline.
-- **MediaTek case study**: a page-load simulator you can scrub, before and after (LCP 4.0s → 2.4s, CLS 0.16 → 0.06).
-- **Skills, honestly rated**: filterable, with three levels and a note on where each skill was used. Edit the `SKILLS` array in `script.js`.
-- **Expandable experience timeline**, education and achievements.
-- **Interactive terminal**: `help`, `projects`, `novels`, `perf`, `skills`, `contact`, plus a hidden command or two. Tab completes, ↑ recalls.
-- **⌘K / Ctrl+K command menu**, light and dark editor themes, a live New Delhi clock, scroll progress, copy-to-clipboard email.
-- **Netlify Forms** contact form with a thank-you page, and a 404 page.
+## Structure
+1. **Hero**: positioning statement, two calls to action and three headline numbers.
+2. **Work**
+   - **01 MediaTek**: website migration, complete setup and performance, with an interactive before/after load comparison.
+   - **02 Novels to Skip**: full-stack product.
+   - **03 Vitals Copilot** (in development) and **04 TOD**.
+3. **About**, **Experience**, **Capabilities** (with certifications, education and recognition), then **Contact** with a Netlify form.
 
 ## Editing
-- Text content is in `index.html`. Skills, terminal commands and the Novels feature list are in `script.js`.
-- Colours are CSS variables at the top of `styles.css`, with separate dark and light sets.
-- Contact form messages appear in Netlify under **Forms**.
+- All content is in `index.html`. Colours and spacing are CSS variables at the top of `styles.css`.
+- Contact form messages appear in Netlify under **Forms**. Form detection has to be turned on there.
